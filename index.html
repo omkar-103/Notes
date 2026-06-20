@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>My Notes</h1>
+        <p>Add the things you need to remember.</p>
+      </div>
+      <button id="themeButton" type="button">Dark mode</button>
+    </header>
+
+    <form id="noteForm">
+      <label for="noteInput">Note</label>
+      <input id="noteInput" type="text" value="" placeholder="Write something..." maxlength="80" required>
+
+      <label for="categorySelect">Category</label>
+      <select id="categorySelect">
+        <option value="Study">Study</option>
+        <option value="Personal">Personal</option>
+        <option value="Work">Work</option>
+      </select>
+
+      <button class="add-button" type="submit">Add Note</button>
+    </form>
+
+    <p id="message"></p>
+
+    <div class="list-heading">
+      <h2>All Notes</h2>
+      <div>
+        <span id="noteCount">0 notes</span>
+        <button id="clearButton" class="clear-button" type="button">Clear all</button>
+      </div>
+    </div>
+
+    <div id="noteList"></div>
+    <p id="emptyMessage" class="empty-message">No notes added yet.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

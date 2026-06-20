@@ -1,0 +1,264 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #f3f3f3;
+  color: #222;
+  font-family: Arial, sans-serif;
+}
+
+body.dark {
+  background-color: #222;
+  color: #f5f5f5;
+}
+
+.container {
+  width: 90%;
+  max-width: 750px;
+  margin: 40px auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+h1 {
+  margin: 0 0 5px;
+  color: #4b55a5;
+}
+
+header p {
+  margin: 0;
+  color: #666;
+}
+
+body.dark header p,
+body.dark #noteCount {
+  color: #bbb;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#themeButton {
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 160px auto;
+  gap: 8px;
+  align-items: end;
+  padding: 18px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+}
+
+form label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+form label:first-child {
+  grid-column: 1;
+}
+
+form label:nth-of-type(2) {
+  grid-column: 2;
+}
+
+input,
+select {
+  height: 40px;
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+input {
+  grid-column: 1;
+}
+
+select {
+  grid-column: 2;
+}
+
+.add-button {
+  grid-column: 3;
+  height: 40px;
+  padding: 0 15px;
+  color: white;
+  background: #4b55a5;
+  border: none;
+  border-radius: 4px;
+}
+
+#message {
+  height: 20px;
+  margin: 6px 0;
+  color: #c43d3d;
+  font-size: 14px;
+}
+
+.list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.list-heading h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+#noteCount {
+  margin-right: 10px;
+  color: #666;
+  font-size: 14px;
+}
+
+.clear-button {
+  padding: 5px 8px;
+  color: #b12d2d;
+  background: transparent;
+  border: 1px solid #c8c8c8;
+  border-radius: 4px;
+}
+
+.clear-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+#noteList {
+  margin-top: 15px;
+}
+
+.note-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+  padding: 14px;
+  background: white;
+  border: 1px solid #ddd;
+  border-left: 4px solid #4b55a5;
+  border-radius: 5px;
+}
+
+.note-card p {
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.category {
+  color: #666;
+  font-size: 13px;
+}
+
+.note-buttons {
+  display: flex;
+  gap: 5px;
+}
+
+.note-buttons button {
+  padding: 6px 8px;
+  background: #eee;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.note-buttons .delete-button {
+  color: #b12d2d;
+}
+
+.note-card.completed {
+  opacity: 0.6;
+  border-left-color: #27834d;
+}
+
+.note-card.completed p {
+  text-decoration: line-through;
+}
+
+.edit-area {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.edit-area input {
+  flex: 1;
+}
+
+.empty-message {
+  padding: 30px;
+  color: #777;
+  background: white;
+  border: 1px dashed #bbb;
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+body.dark form,
+body.dark .note-card,
+body.dark .empty-message,
+body.dark #themeButton {
+  color: #f5f5f5;
+  background: #333;
+  border-color: #555;
+}
+
+body.dark input,
+body.dark select,
+body.dark .note-buttons button {
+  color: #f5f5f5;
+  background: #444;
+  border-color: #666;
+}
+
+@media (max-width: 600px) {
+  .container {
+    margin-top: 25px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .note-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .note-buttons {
+    width: 100%;
+  }
+
+  .note-buttons button {
+    flex: 1;
+  }
+}
